@@ -20,13 +20,10 @@
         <p class="profile__tagline">Software Dev &amp; ML-IoT Enthusiast</p>
       </section>
 
-      <!-- 2. The list of links. Each link is just an anchor tag. -->
-      <nav class="links">
-        <a class="link" href="#">Github</a>
-        <a class="link" href="#">Blog</a>
-        <a class="link" href="#">Portfolio</a>
-        <a class="link link--primary" href="#">My Resume</a>
-      </nav>
+      <!-- 2. The list of links.
+              It's empty now — JavaScript will fill it from a data array.
+              This shows how to separate DATA from MARKUP. -->
+      <nav class="links" id="links"></nav>
 
       <!-- 3. Social icons. Each is a link wrapping an inline SVG glyph,
               so there are no external image/icon-font dependencies. -->
@@ -50,5 +47,7 @@
         </a>
       </footer>
     </main>
+
+    <script src="script.js"></script>
   </body>
 </html>

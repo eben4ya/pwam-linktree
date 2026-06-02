@@ -100,6 +100,8 @@ body {
   text-align: center;
   text-decoration: none; /* remove the default underline on <a> */
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative; /* anchor for the JS ripple */
+  overflow: hidden; /* clip the ripple to the pill shape */
 }
 
 /* The highlighted action ("My Resume") just has bolder, darker text. */
@@ -143,5 +145,27 @@ body {
 .social:hover {
   background: #e7d8d0;
   color: #2c2c36;
+}
+
+/* =========================================================
+   Checkpoint 06 — Ripple (created by JavaScript on click)
+   ========================================================= */
+
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(221, 118, 58, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: ripple 0.5s ease-out;
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(30);
+    opacity: 0;
+  }
 }
 
