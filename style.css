@@ -41,3 +41,36 @@ body {
     #2c2c36 100%
   );
 }
+
+/* =========================================================
+   Checkpoint 03 — Profile section
+   Photo (circle), name, and tagline, centered at the top.
+   ========================================================= */
+
+.profile {
+  text-align: center;
+  padding-top: 71px; /* space from the top of the phone */
+}
+
+/* A square image turned into a circle with border-radius: 50%. */
+.profile__avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover; /* fill the circle without squashing the photo */
+}
+
+.profile__name {
+  margin-top: 10px;
+  color: #d9c9c1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile__tagline {
+  margin-top: 6px;
+  color: #decbc4;
+  font-size: 11px;
+  font-weight: 500;
+}
+
