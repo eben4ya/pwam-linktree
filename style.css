@@ -17,6 +17,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px; /* keep the card off the screen edges on small phones */
   background: #1b1b22;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
@@ -25,12 +26,15 @@ body {
       Fixed size like the design, rounded corners, and the
       orange -> dark gradient that runs top to bottom. */
 .phone {
-  width: 300px;
-  height: 647px;
+  /* Fluid width: fill the screen but never grow past 300px (mobile default).
+     The breakpoints at the bottom raise this cap for tablet/laptop. */
+  width: 100%;
+  max-width: 300px;
+  min-height: 647px; /* min-height (not height) so content can grow if needed */
   border-radius: 36px;
   border: 1px solid #000;
   overflow: hidden; /* clip anything that pokes past the rounded corners */
-  padding: 0 16px;
+  padding: 0 16px 32px;
   background: linear-gradient(
     180deg,
     #dd763a 0%,
@@ -166,6 +170,97 @@ body {
   to {
     transform: translate(-50%, -50%) scale(30);
     opacity: 0;
+  }
+}
+
+/* =========================================================
+   Checkpoint 07 — Responsive (tablet & laptop)
+   Media queries scale the card UP on bigger screens.
+   "min-width" = "apply these rules when the screen is at
+   least this wide" (this is the mobile-first approach).
+   ========================================================= */
+
+/* Tablet: from 768px wide. A bit larger and roomier. */
+@media (min-width: 768px) {
+  .phone {
+    max-width: 380px;
+    min-height: 720px;
+    border-radius: 44px;
+    padding: 0 24px 40px;
+  }
+
+  .profile {
+    padding-top: 90px;
+  }
+
+  .profile__avatar {
+    width: 92px;
+    height: 92px;
+  }
+
+  .profile__name {
+    font-size: 16px;
+  }
+
+  .profile__tagline {
+    font-size: 13px;
+  }
+
+  .links {
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .link {
+    padding: 16px 0;
+    font-size: 15px;
+    border-radius: 26px;
+  }
+
+  .socials {
+    gap: 26px;
+    margin-top: 40px;
+  }
+
+  .social {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Laptop / desktop: from 1024px wide. Largest, most spacious. */
+@media (min-width: 1024px) {
+  .phone {
+    max-width: 440px;
+    min-height: 780px;
+    padding: 0 32px 48px;
+  }
+
+  .profile {
+    padding-top: 100px;
+  }
+
+  .profile__avatar {
+    width: 104px;
+    height: 104px;
+  }
+
+  .profile__name {
+    font-size: 18px;
+  }
+
+  .profile__tagline {
+    font-size: 14px;
+  }
+
+  .link {
+    padding: 18px 0;
+    font-size: 16px;
+  }
+
+  .social {
+    width: 44px;
+    height: 44px;
   }
 }
 
