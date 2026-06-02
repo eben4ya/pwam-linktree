@@ -114,3 +114,34 @@ body {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
 }
 
+/* =========================================================
+   Checkpoint 05 — Social icons
+   A centered row of circular icon buttons.
+   ========================================================= */
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+/* Each icon sits inside a thin outlined circle. */
+.social {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #e7d8d0;
+  color: #e7d8d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Invert colors on hover so the icon "fills in". */
+.social:hover {
+  background: #e7d8d0;
+  color: #2c2c36;
+}
+
